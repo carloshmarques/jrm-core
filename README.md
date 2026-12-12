@@ -1,5 +1,4 @@
 <!-- markdownlint-disable MD032 MD033-->
-<!-- Write your README.md file. Build something amazing! This README.md template can guide you to build your project documentation, but feel free to modify it as you wish 🥰 -->
 # 🔥 **carloshmarques/jrm-core**
 
 <div align="center">
@@ -20,57 +19,104 @@
 
 ## 🤔 **About the project**
 
-* <!-- ... [WHY DID YOU CREATED THIS PROJECT?, MOTIVATION, PURPOSE, DESCRIPTION, OBJECTIVES, etc] -->
+* **JRM-Core** (*Journal Resource Manager / JSON-Repository-Markdown*) is a 100% agnostic, lightweight engine designed to bridge structured data (**SQLite & JSON**) with static publishing formats (**Markdown** for Jekyll, Pug, and documentation workflows).
+* Built without hardcoded assumptions: modular Python drivers automatically discover the host environment, hardware capabilities, regional culture, and directory paths at runtime.
+* Runs silently in the Windows System Tray via native Win32 API calls (`user32.dll` / `ctypes`), managing volatile `vram`/`vrom` states in `temp/` and flushing session snapshots to SQLite on exit.
 
 ---
 
 ## ⚡ **Installation**
 
-* <!-- ... [SHOW HOW YOUR PROJECT IS INSTALLED] -->
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd jrm-core
+   ```
+
+2. **Install runtime dependencies:**
+   ```bash
+   pip install pystray pillow
+   ```
+
+3. *(Optional)* **Configure automated GitHub Issues reporting:**
+   Create a `.env` file in the root directory:
+   ```env
+   GITHUB_REPO=carloshmarques/jrm-core
+   GITHUB_TOKEN=your_fine_grained_token_here
+   ```
 
 ---
 
 ## 🚀 **Usage**
 
-* <!-- ... [SHOW HOW YOUR PROJECT IS USED] -->
+Run the main orchestrator from the project root:
+
+```bash
+python main.py
+```
+
+* **Startup:** Discovers host hardware/locale, renders `.tpl` templates into `temp/vrom/`, exports YAML-frontmatter Markdown to `docs/host.md`, and minimizes to the Windows System Tray.
+* **Shutdown:** Right-click the **JRM-Core Engine** tray icon and select **Exit & Sync to SQL** to flush `vram`/`vrom` snapshots into `System/Data/core.db` and clean up `temp/`.
 
 ---
 
 ## 🌲 **Project tree**
 
-<!-- ... [SHOW YOUR PROJECT TREE HERE IF USEFUL] -->
+```text
+jrm-core/
+├── main.py                     # Main application orchestrator
+├── docs/
+│   └── host.md                 # Auto-generated Markdown environment profile
+├── temp/                       # Volatile runtime workspace (git-ignored)
+│   ├── vram/                   # Active session state
+│   ├── vrom/                   # Rendered .json and .cfg configs
+│   └── session/                # Session metadata
+└── System/
+    ├── Data/
+    │   └── core.db             # Agnostic SQLite relational journal database
+    ├── Templates/              # Dynamic .tpl blueprints
+    │   ├── application_info.tpl
+    │   ├── application.json.tpl
+    │   ├── defaults.cfg.tpl
+    │   └── host.json.tpl
+    └── Drivers/                # Modular Python class library
+        ├── __init__.py
+        ├── path_driver.py
+        ├── error_driver.py
+        ├── host_driver.py
+        ├── culture_driver.py
+        ├── template_driver.py
+        └── session_manager.py
+```
 
 ---
 
 ## 📝 **Additional notes**
 
-* <!-- ... [ADD ADDITIONAL NOTES] -->
+* Strictly adheres to a **3-level maximum directory depth** rule across the entire architecture.
+* Includes an automated `ErrorDriver` that logs exceptions locally to SQLite and opens formatted bug reports directly in GitHub Issues.
 
 ---
 
 ## 📸 **Screenshots**
 
-<!-- ... [SOME DESCRIPTIVE IMAGES] -->
+* *Coming soon — System Tray runtime & SQLite diary views.*
 
 ---
 
 ## 🍰 **Supporters and donators**
 
-<!-- Change your small logo -->
-<a href="https://github.com/carloshmarques/jrm core">
-  <img alt="@carloshmarques/jrm core's brand logo without text" align="right" src="https://i.imgur.com/3qK1sie.png" width="18%" />
+<a href="https://github.com/carloshmarques/jrm-core">
+  <img alt="@carloshmarques/jrm-core's brand logo without text" align="right" src="https://i.imgur.com/3qK1sie.png" width="18%" />
 </a>
-
 
 We are currently looking for new donators to help and maintain this project! ❤️
 
 By donating, you will help the development of this project, and *you will be featured in this jrm-core's README.md*, so everyone can see your kindness and visit your content ⭐.
 
-<a href="https://github.com/sponsors/carloshmarques"> <!-- MODIFY THIS LINK TO YOUR MAIN DONATING SITE IF YOU ARE NOT IN THE GITHUB SPONSORS PROGRAM -->
-  <img src="https://img.shields.io/badge/Sponsor-carloshmarques/jrm core-blue?logo=github-sponsors&style=for-the-badge&color=red">
+<a href="https://github.com/sponsors/carloshmarques">
+  <img src="https://shields.io">
 </a>
-
-<!-- LINK TO YOUR DONATING PAGES HERE -->
 
 ---
 
@@ -80,7 +126,7 @@ jrm-core was generated from *[Josee9988/project-template](https://github.com/Jos
 
 ## 🕵️ Extra recommendations
 
-* <!-- If you recommend installing anything special, or if you recommend using X thing for the good use of your project...-->
+* Use **DB Browser for SQLite** or the **SQLite Viewer** VS Code extension to inspect `System/Data/core.db` and its `vw_diary` view.
 
 ---
 
@@ -90,7 +136,6 @@ jrm-core was generated from *[Josee9988/project-template](https://github.com/Jos
 [![GitHub stars](https://img.shields.io/github/stars/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/stargazers)
 [![GitHub watchers](https://img.shields.io/github/watchers/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/watchers)
 [![GitHub forks](https://img.shields.io/github/forks/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/network/members)
-<!-- MODIFY THIS LINK TO YOUR MAIN DONATING SITE IF YOU ARE NOT IN THE GITHUB SPONSORS PROGRAM -->
 [![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=github-sponsors&color=red&style=social)](https://github.com/sponsors/carloshmarques)
 
 Enjoy! 😃

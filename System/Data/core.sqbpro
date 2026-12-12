@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="" readonly="0" foreign_keys="" case_sensitive_like="" temp_store="" wal_autocheckpoint="" synchronous=""/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="3894"/><column_width id="4" width="0"/></tab_structure><tab_browse><table title="." custom_title="0" dock_id="2" table="0,0:"/><dock_state state="000000ff00000000fd00000001000000020000062c00000378fc0100000002fb000000160064006f0063006b00420072006f007700730065003101000000000000062c0000000000000000fb000000160064006f0063006b00420072006f007700730065003201000000000000062c0000012a00ffffff000002a60000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">-- 1. Atualizar a identidade oficial na tabela application
+UPDATE application 
+SET name = 'jrm-core', 
+    stage = 'Core Engine &amp; Drivers Ready',
+    developed_by = 'Carlos Marques',
+    under_license_of = 'MIT License'
+WHERE appID = 1;
+
+-- 2. Marcar os bugs de teste como RESOLVED
+UPDATE bugs SET status = 'RESOLVED' WHERE bugID IN (1, 2, 3, 4);
+
+-- 3. Registar o Marco 3 no Diário Técnico (o trigger preenche 'DRV' sozinho!)
+INSERT INTO codes (acronym, designation) VALUES ('DRV', 'Modular Python Drivers and System Tray');
+INSERT INTO indexes (index_code, title) VALUES ('003', 'Agnostic Drivers, Telemetry and Session Manager');
+
+INSERT INTO entry (appID, codeID, indexID, name, description, root_directory) 
+VALUES (1, 3, 3, 'JRM-Core Python Drivers', 'Implemented Path, Error, Host, Culture, Template and Session drivers', './');
+
+-- 4. Registar os novos ficheiros na directory_tree (ligados ao entryID 3)
+INSERT INTO directory_tree (itemID, entryID, parentID, item_name, item_type, relative_path, description) VALUES 
+(10, 3, NULL, 'main.py', 'FILE', './main.py', 'Main application orchestrator and bootstrap'),
+(11, 3, 4, '__init__.py', 'FILE', './System/Drivers/__init__.py', 'Drivers package exports'),
+(12, 3, 4, 'path_driver.py', 'FILE', './System/Drivers/path_driver.py', 'Agnostic path discovery and temp runtime manager'),
+(13, 3, 4, 'error_driver.py', 'FILE', './System/Drivers/error_driver.py', 'Local SQLite bug logger and GitHub Issues reporter'),
+(14, 3, 4, 'host_driver.py', 'FILE', './System/Drivers/host_driver.py', 'Hardware, theme and RAM &gt; 4GB glass policy detector'),
+(15, 3, 4, 'culture_driver.py', 'FILE', './System/Drivers/culture_driver.py', 'Windows regional locale, currency and format detector'),
+(16, 3, 4, 'template_driver.py', 'FILE', './System/Drivers/template_driver.py', 'Template renderer (.tpl -&gt; .json/.cfg) and Markdown exporter'),
+(17, 3, 4, 'session_manager.py', 'FILE', './System/Drivers/session_manager.py', 'VRAM/VROM state manager, System Tray and SQL flush on exit'),
+(18, 3, NULL, 'docs', 'FOLDER', './docs', 'Exported Markdown reports directory'),
+(19, 3, 18, 'host.md', 'FILE', './docs/host.md', 'Generated Markdown host environment profile');
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
