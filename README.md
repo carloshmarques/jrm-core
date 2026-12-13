@@ -4,7 +4,7 @@
 <div align="center">
   <!-- Change your logo -->
   <a href="https://github.com/carloshmarques/jrm-core">
-    <img width="100%" src="https://i.imgur.com/SVvgxJF.png" alt="@carloshmarques/jrm-core's logo">
+   <img src="assets/img/banner.svg" alt="JRM-Core Banner" width="100%" />
   </a>
   <br>
   <a href="https://github.com/carloshmarques/jrm-core/issues">
@@ -29,7 +29,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/carloshmarques/jrm-core.git
    cd jrm-core
    ```
 
@@ -64,37 +64,46 @@ python main.py
 
 ```text
 jrm-core/
-├── main.py                     # Main application orchestrator
+├── .github/                    # Issue templates & CI workflows
+├── assets/
+│   └── img/
+│       └── banner.svg          # Repository SVG header
 ├── docs/
-│   └── host.md                 # Auto-generated Markdown environment profile
+│   ├── host.md                 # Auto-generated Markdown environment profile
+│   └── ROADMAP.md              # Architecture & development milestones
+├── System/
+│   ├── Data/
+│   │   └── core.db             # Agnostic SQLite relational journal database
+│   ├── Drivers/                # Modular Python class library
+│   │   ├── __init__.py
+│   │   ├── culture_driver.py
+│   │   ├── error_driver.py
+│   │   ├── host_driver.py
+│   │   ├── path_driver.py
+│   │   ├── session_manager.py
+│   │   └── template_driver.py
+│   └── Templates/              # Dynamic .tpl blueprints
+│       ├── application.json.tpl
+│       ├── application_info.tpl
+│       ├── defaults.cfg.tpl
+│       └── host.json.tpl
 ├── temp/                       # Volatile runtime workspace (git-ignored)
+│   ├── session/                # Session metadata
 │   ├── vram/                   # Active session state
-│   ├── vrom/                   # Rendered .json and .cfg configs
-│   └── session/                # Session metadata
-└── System/
-    ├── Data/
-    │   └── core.db             # Agnostic SQLite relational journal database
-    ├── Templates/              # Dynamic .tpl blueprints
-    │   ├── application_info.tpl
-    │   ├── application.json.tpl
-    │   ├── defaults.cfg.tpl
-    │   └── host.json.tpl
-    └── Drivers/                # Modular Python class library
-        ├── __init__.py
-        ├── path_driver.py
-        ├── error_driver.py
-        ├── host_driver.py
-        ├── culture_driver.py
-        ├── template_driver.py
-        └── session_manager.py
+│   └── vrom/                   # Rendered .json and .cfg configs
+├── CHANGELOG.md                # Release history
+├── LICENSE                     # Project license
+├── main.py                     # Main application orchestrator
+└── README.md                   # Project documentation
 ```
 
 ---
 
 ## 📝 **Additional notes**
 
-* Strictly adheres to a **3-level maximum directory depth** rule across the entire architecture.
-* Includes an automated `ErrorDriver` that logs exceptions locally to SQLite and opens formatted bug reports directly in GitHub Issues.
+* Strictly adheres to a 3-level maximum directory depth rule across the entire architecture.
+* Includes an automated error_driver that logs exceptions locally to SQLite and opens formatted bug reports directly in GitHub Issues.
+
 
 ---
 
@@ -107,16 +116,16 @@ jrm-core/
 ## 🍰 **Supporters and donators**
 
 <a href="https://github.com/carloshmarques/jrm-core">
-  <img alt="@carloshmarques/jrm-core's brand logo without text" align="right" src="https://i.imgur.com/3qK1sie.png" width="18%" />
+  <img alt="@carloshmarques/jrm-core's brand logo without text" align="right" src="assets/img/carlo.jpg" width="8%" />
 </a>
 
 We are currently looking for new donators to help and maintain this project! ❤️
 
 By donating, you will help the development of this project, and *you will be featured in this jrm-core's README.md*, so everyone can see your kindness and visit your content ⭐.
 
-<a href="https://github.com/sponsors/carloshmarques">
-  <img src="https://shields.io">
-</a>
+---
+
+If you find **JRM-Core** useful, consider giving the repository a **Star** ⭐ or following the project for updates!
 
 ---
 
@@ -136,7 +145,7 @@ jrm-core was generated from *[Josee9988/project-template](https://github.com/Jos
 [![GitHub stars](https://img.shields.io/github/stars/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/stargazers)
 [![GitHub watchers](https://img.shields.io/github/watchers/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/watchers)
 [![GitHub forks](https://img.shields.io/github/forks/carloshmarques/jrm-core.svg?style=social)](https://github.com/carloshmarques/jrm-core/network/members)
-[![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=github-sponsors&color=red&style=social)](https://github.com/sponsors/carloshmarques)
+
 
 Enjoy! 😃
 
