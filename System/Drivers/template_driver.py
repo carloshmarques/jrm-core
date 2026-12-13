@@ -76,8 +76,7 @@ class TemplateDriver:
             "ACTIVE_THEME_NAME": theme_name,
         }
 
-        # Note: checks both spellings in case apllication_info.tpl wasn't renamed yet
-        info_tpl = "application_info.tpl" if (self.templates_dir / "application_info.tpl").exists() else "apllication_info.tpl"
+        
 
         outputs = {
             "host_json": self.vrom_dir / "host.json",
@@ -89,7 +88,8 @@ class TemplateDriver:
         outputs["host_json"].write_text(self._render_template("host.json.tpl", replacements), encoding="utf-8")
         outputs["app_json"].write_text(self._render_template("application.json.tpl", replacements), encoding="utf-8")
         outputs["defaults_cfg"].write_text(self._render_template("defaults.cfg.tpl", replacements), encoding="utf-8")
-        outputs["app_info"].write_text(self._render_template(info_tpl, replacements), encoding="utf-8")
+        outputs["app_info"].write_text(self._render_template("application_info.tpl", replacements), encoding="utf-8")
+
 
         # Export Markdown report (host.md) for Jekyll/Pug or Journal docs
         host_md_path = self.docs_dir / "host.md"

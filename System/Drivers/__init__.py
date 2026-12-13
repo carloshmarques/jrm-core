@@ -4,6 +4,7 @@ from .host_driver import HostDriver
 from .culture_driver import CultureDriver
 from .template_driver import TemplateDriver
 from .session_manager import SessionManager
+from .data_driver import DataDriver
 
 __all__ = [
     "PathDriver",
@@ -12,4 +13,5 @@ __all__ = [
     "CultureDriver",
     "TemplateDriver",
     "SessionManager",
+    "DataDriver",
 ]
