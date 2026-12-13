@@ -1,6 +1,7 @@
 ###> carloshmarques/jrm-core ###
 
-##### Folders #####
+Folders
+
 build/
 dist/
 node_modules/
@@ -8,21 +9,27 @@ vendor/
 var/
 .tmp/
 temp/
-__pycache__/
+pycache/
 
-# IDE's
+IDE's
+
 .vscode/
 .idea/
 
+Files
 
-##### Files #####
 ignore.*
-*.ignore.*
+.ignore.
 *.py[cod]
 
-# Environment variables and secret keys
+Auto-generated & local docs
+
+docs/host.md
+docs/ROADMAP.md
+
+Environment variables and secret keys
+
 .env
 .env.test
 *.pem
-
 ###< carloshmarques/jrm-core ###
